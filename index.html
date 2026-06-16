@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio - Muh Daz'ad Wahyu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background:
+    radial-gradient(circle at top right,#2563eb33,transparent 30%),
+    radial-gradient(circle at bottom left,#7c3aed33,transparent 30%);
+    z-index:-1;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+}
+
+header{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+}
+
+.hero{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.profile-card{
+    width:320px;
+    height:320px;
+    border-radius:30px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:90px;
+    font-weight:bold;
+    margin:auto;
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+}
+
+.hero h1{
+    font-size:60px;
+    line-height:1.1;
+}
+
+.hero h1 span{
+    color:#60a5fa;
+}
+
+.hero p{
+    color:#cbd5e1;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:14px 30px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-weight:600;
+}
+
+section{
+    padding:100px 0;
+}
+
+.section-title{
+    text-align:center;
+    font-size:40px;
+    margin-bottom:50px;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(10px);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:25px;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    border-color:#60a5fa;
+}
+
+.card h3{
+    margin-bottom:12px;
+    color:#60a5fa;
+}
+
+.timeline{
+    position:relative;
+    max-width:900px;
+    margin:auto;
+}
+
+.timeline::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    top:0;
+    width:3px;
+    height:100%;
+    background:#2563eb;
+}
+
+.timeline-item{
+    width:50%;
+    padding:20px 40px;
+    position:relative;
+}
+
+.timeline-item:nth-child(odd){
+    left:0;
+    text-align:right;
+}
+
+.timeline-item:nth-child(even){
+    left:50%;
+}
+
+.timeline-content{
+    background:rgba(255,255,255,0.05);
+    padding:20px;
+    border-radius:15px;
+}
+
+.timeline-item::after{
+    content:'';
+    width:18px;
+    height:18px;
+    border-radius:50%;
+    background:#60a5fa;
+    position:absolute;
+    top:30px;
+}
+
+.timeline-item:nth-child(odd)::after{
+    right:-10px;
+}
+
+.timeline-item:nth-child(even)::after{
+    left:-9px;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.info-box{
+    background:rgba(255,255,255,0.05);
+    padding:25px;
+    border-radius:20px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+    border-top:1px solid rgba(255,255,255,.08);
+}
+
+@media(max-width:768px){
+
+.hero{
+    grid-template-columns:1fr;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.profile-card{
+    width:250px;
+    height:250px;
+    font-size:70px;
+}
+
+.timeline::before{
+    left:20px;
+}
+
+.timeline-item{
+    width:100%;
+    left:0 !important;
+    text-align:left !important;
+    padding-left:60px;
+}
+
+.timeline-item::after{
+    left:11px !important;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="bg"></div>
+
+<header>
+    <div class="container">
+        <div class="hero">
+            <div>
+                <h1>Muh Daz'ad <span>Wahyu</span></h1>
+                <p>
+                    Mahasiswa | Creative Thinker | Future Technology Enthusiast
+                </p>
+
+                <p>
+                    Seorang mahasiswa yang memiliki minat besar pada teknologi,
+                    desain digital, dan pengembangan solusi inovatif untuk masa depan.
+                    Berkomitmen untuk terus belajar, berkembang, dan memberikan
+                    dampak positif melalui karya serta kreativitas.
+                </p>
+
+                <a href="#about" class="btn">Lihat Portofolio</a>
+            </div>
+
+            <div class="profile-card">
+                MW
+            </div>
+        </div>
+    </div>
+</header>
+
+<section id="about">
+    <div class="container">
+        <h2 class="section-title">Tentang Saya</h2>
+
+        <div class="card">
+            <h3>Bio Profesional</h3>
+            <p>
+                Muh Daz'ad Wahyu adalah mahasiswa yang aktif dalam berbagai
+                kegiatan akademik dan organisasi. Memiliki ketertarikan pada
+                pengembangan web, desain UI/UX, serta transformasi digital.
+                Dikenal sebagai individu yang disiplin, kreatif, dan mampu
+                bekerja secara kolaboratif dalam tim maupun secara mandiri.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Informasi Pribadi</h2>
+
+        <div class="info">
+            <div class="info-box">
+                <h3>Nama</h3>
+                <p>Muh Daz'ad Wahyu</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Jenis Kelamin</h3>
+                <p>Laki-laki</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Status</h3>
+                <p>Mahasiswa</p>
+            </div>
+
+            <div class="info-box">
+                <h3>Domisili</h3>
+                <p>Makassar, Sulawesi Selatan (Fiktif)</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Keahlian</h2>
+
+        <div class="card-grid">
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript, Responsive Design.</p>
+            </div>
+
+            <div class="card">
+                <h3>UI/UX Design</h3>
+                <p>Wireframing, Prototyping, User Experience Research.</p>
+            </div>
+
+            <div class="card">
+                <h3>Leadership</h3>
+                <p>Manajemen tim, komunikasi, dan problem solving.</p>
+            </div>
+
+            <div class="card">
+                <h3>Digital Innovation</h3>
+                <p>Pengembangan ide kreatif berbasis teknologi.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Pengalaman Kerja</h2>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2022 - Junior Web Designer</h3>
+                    <p>
+                        PT Digital Nusantara (Fiktif) — Membantu pembuatan
+                        desain website perusahaan dan landing page produk.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2023 - UI/UX Intern</h3>
+                    <p>
+                        Creative Tech Studio (Fiktif) — Melakukan riset pengguna
+                        dan perancangan antarmuka aplikasi mobile.
+                    </p>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <h3>2024 - Front-End Developer</h3>
+                    <p>
+                        Future Innovation Lab (Fiktif) — Mengembangkan website
+                        modern dan dashboard berbasis web.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Pencapaian & Karir</h2>
+
+        <div class="card-grid">
+
+            <div class="card">
+                <h3>Best Student Innovator 2023</h3>
+                <p>
+                    Penghargaan fiktif atas kontribusi dalam pengembangan
+                    solusi digital untuk lingkungan kampus.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Top 10 National Tech Challenge</h3>
+                <p>
+                    Berhasil masuk 10 besar kompetisi teknologi tingkat nasional.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Lead Project Digital Campus</h3>
+                <p>
+                    Memimpin proyek transformasi digital untuk organisasi mahasiswa.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Young Creative Award</h3>
+                <p>
+                    Penghargaan fiktif atas kreativitas dan inovasi digital.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <h2 class="section-title">Visi Karir</h2>
+
+        <div class="card">
+            <p>
+                Menjadi profesional di bidang teknologi dan inovasi digital
+                yang mampu menciptakan solusi berdampak luas bagi masyarakat.
+                Fokus utama adalah pengembangan produk digital modern,
+                kecerdasan buatan, dan transformasi teknologi berkelanjutan.
+            </p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 Portfolio - Muh Daz'ad Wahyu | Modern Elegant Design
+</footer>
+
+</body>
+</html>
